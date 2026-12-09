@@ -7,6 +7,7 @@ import { getCurrentMembership } from '@/features/organizations/queries';
 import { Link } from '@/i18n/navigation';
 import { redirectNow } from '@/i18n/redirect-now';
 import { resolveLocale, type LocaleParams } from '@/i18n/resolve-locale';
+import { searchParamsToUrl } from '@/lib/list/search-params';
 import { parseListState } from '@/lib/list/state';
 import { DeniedNotice } from '@/lib/permissions/notice';
 import { can } from '@/lib/permissions/policy';
@@ -22,15 +23,6 @@ export async function generateMetadata(props: LocaleParams) {
   return { title: t('title') };
 }
 
-function toSearchParams(query: Record<string, string | string[] | undefined>): URLSearchParams {
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(query)) {
-    if (Array.isArray(value)) for (const item of value) params.append(key, item);
-    else if (value !== undefined) params.set(key, value);
-  }
-  return params;
-}
-
 export default async function EquipmentPage(props: PageProps) {
   const locale = await resolveLocale(props);
   const [t, membership, subject, query] = await Promise.all([
@@ -41,7 +33,7 @@ export default async function EquipmentPage(props: PageProps) {
   ]);
   if (!membership) redirectNow('/dashboard', locale);
 
-  const state = parseListState(toSearchParams(query), equipmentListConfig);
+  const state = parseListState(searchParamsToUrl(query), equipmentListConfig);
   const [{ rows, total }, departments] = await Promise.all([
     listEquipment(state),
     listDepartments(membership.organization.id),

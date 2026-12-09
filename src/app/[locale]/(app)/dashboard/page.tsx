@@ -7,6 +7,7 @@ import {
   getDisplayName,
   listVisibleProductions,
 } from '@/features/organizations/queries';
+import { Link } from '@/i18n/navigation';
 import { resolveLocale, type LocaleParams } from '@/i18n/resolve-locale';
 
 export async function generateMetadata(props: LocaleParams) {
@@ -91,7 +92,12 @@ export default async function DashboardPage(props: LocaleParams) {
             {productions.map((production) => (
               <li key={production.id} className="card flex flex-col gap-3 p-5">
                 <div className="flex items-start justify-between gap-3">
-                  <p className="font-display text-xl font-semibold">{production.name}</p>
+                  <Link
+                    href={`/productions/${production.id}`}
+                    className="font-display text-xl font-semibold text-ink"
+                  >
+                    {production.name}
+                  </Link>
                   <span className="badge shrink-0">
                     <span
                       className="dot"

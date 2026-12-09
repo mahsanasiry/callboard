@@ -15,6 +15,8 @@ export const VALIDATION_KEYS = [
   'confirmation.mismatch',
   'department.required',
   'name.taken',
+  'dates.endBeforeStart',
+  'date.invalid',
   'text.tooLong',
 ] as const;
 
