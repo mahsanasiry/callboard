@@ -14,7 +14,10 @@ export function SiteHeader() {
           <Wordmark />
         </Link>
         <nav aria-label={t('mainNavigation')} className="flex items-center gap-3 sm:gap-5">
-          <Link href="/design" className="text-sm whitespace-nowrap text-ink-muted hover:text-ink">
+          <Link
+            href="/design"
+            className="hidden text-sm whitespace-nowrap text-ink-muted hover:text-ink sm:inline"
+          >
             {t('designSystem')}
           </Link>
           <Link href="/login" className="text-sm font-medium whitespace-nowrap">

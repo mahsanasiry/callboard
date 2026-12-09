@@ -105,6 +105,12 @@
     },
     "text": {
       "tooLong": "This is too long."
+    },
+    "dates": {
+      "endBeforeStart": "The end date can't be before the start date."
+    },
+    "date": {
+      "invalid": "Enter a real date."
     }
   },
   "Auth": {
@@ -202,12 +208,20 @@
       "members": "Members",
       "settings": "Settings",
       "equipment": "Equipment",
-      "crew": "Crew"
+      "crew": "Crew",
+      "locations": "Locations",
+      "productions": "Productions",
+      "more": "More"
     },
     "userMenu": {
       "label": "Account menu",
       "signedInAs": "Signed in as",
       "signOut": "Sign out"
+    },
+    "menu": {
+      "open": "Open menu",
+      "title": "Menu",
+      "close": "Close menu"
     }
   },
   "Dashboard": {
@@ -527,5 +541,156 @@
       "restore": "Restore",
       "restoring": "Restoring…"
     }
+  },
+  "Locations": {
+    "title": "Locations",
+    "intro": "Where you shoot, with the parking and access details the crew needs on the day.",
+    "new": "New location",
+    "back": "Back to locations",
+    "columns": {
+      "name": "Name",
+      "updated": "Updated"
+    },
+    "filters": {
+      "archive": "Show",
+      "archiveOnly": "Archived only"
+    },
+    "noAddress": "No address yet",
+    "parking": "Parking",
+    "updated": "Updated {date}",
+    "empty": {
+      "title": "No locations yet",
+      "body": "Add the first place you shoot so productions and schedule blocks can use it."
+    },
+    "form": {
+      "createTitle": "New location",
+      "editTitle": "Edit location",
+      "name": "Name",
+      "address": "Address",
+      "parking": "Parking",
+      "access": "Access and arrival",
+      "notes": "Notes",
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "readOnly": "You can view this location but not change it."
+    },
+    "archive": {
+      "button": "Archive",
+      "title": "Archive {name}?",
+      "body": "It disappears from the lists and can't be chosen for new productions. You can restore it later.",
+      "confirm": "Archive",
+      "working": "Archiving…",
+      "cancel": "Cancel",
+      "isArchived": "This location is archived.",
+      "restore": "Restore",
+      "restoring": "Restoring…"
+    }
+  },
+  "PickList": {
+    "search": "Search",
+    "selectVisible": "Select shown",
+    "clearVisible": "Clear shown",
+    "selected": "{count, number} of {total, number} selected",
+    "noMatches": "Nothing matches that search."
+  },
+  "Productions": {
+    "title": "Productions",
+    "intro": "Every shoot you are planning or running, with its dates, people, places and gear.",
+    "new": "New production",
+    "back": "Back to productions",
+    "columns": {
+      "name": "Name",
+      "status": "Status",
+      "dates": "Dates",
+      "updated": "Updated"
+    },
+    "filters": {
+      "status": "Status",
+      "archive": "Show",
+      "archiveOnly": "Archived only"
+    },
+    "statuses": {
+      "planning": "Planning",
+      "scheduled": "Scheduled",
+      "shooting": "Shooting",
+      "wrapped": "Wrapped",
+      "archived": "Archived"
+    },
+    "noDates": "Dates not set",
+    "dates": "{start} to {end}",
+    "from": "From {start}",
+    "until": "Until {end}",
+    "empty": {
+      "title": "No productions yet",
+      "body": "Create the first one to start planning shoot days."
+    },
+    "wizard": {
+      "title": "New production",
+      "stepsLabel": "Steps",
+      "progress": "Step {current, number} of {total, number}",
+      "done": "completed",
+      "steps": {
+        "basics": "Basics",
+        "dates": "Dates",
+        "locations": "Locations",
+        "crew": "Crew",
+        "equipment": "Equipment",
+        "review": "Review"
+      },
+      "name": "Name",
+      "description": "Description",
+      "status": "Status",
+      "checking": "Checking the name…",
+      "dates": "Dates",
+      "startsOn": "First shoot day",
+      "endsOn": "Last shoot day",
+      "datesHint": "Leave both empty if the dates aren't settled yet.",
+      "locationsLegend": "Locations this production will use",
+      "crewLegend": "Crew working on this production",
+      "equipmentLegend": "Equipment this production will use",
+      "noLocations": "There are no locations yet. You can add some later.",
+      "noCrew": "There is no crew yet. You can add people later.",
+      "noEquipment": "There is no equipment yet. You can add some later.",
+      "none": "None chosen",
+      "next": "Next",
+      "back": "Back",
+      "create": "Create production",
+      "creating": "Creating…",
+      "leave": "Leave the wizard",
+      "draftRestored": "We restored the draft you were working on.",
+      "startOver": "Start over"
+    },
+    "detail": {
+      "title": "Production details",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved.",
+      "readOnly": "You can view this production but not change it.",
+      "linkedTitle": "What it uses",
+      "locations": "Locations",
+      "crew": "Crew",
+      "equipment": "Equipment",
+      "nothingLinked": "Nothing linked yet.",
+      "moreCount": "and {count, number} more",
+      "name": "Name",
+      "description": "Description",
+      "status": "Status",
+      "startsOn": "First shoot day",
+      "endsOn": "Last shoot day"
+    },
+    "archive": {
+      "button": "Archive",
+      "title": "Archive {name}?",
+      "body": "It disappears from the lists and its schedule becomes read-only. You can restore it later.",
+      "confirm": "Archive",
+      "working": "Archiving…",
+      "cancel": "Cancel",
+      "isArchived": "This production is archived.",
+      "restore": "Restore",
+      "restoring": "Restoring…"
+    },
+    "created": "“{name}” was created.",
+    "saved": "“{name}” was saved."
   }
 }
