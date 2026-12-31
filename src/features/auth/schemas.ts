@@ -26,7 +26,7 @@ export const signupSchema = z
   })
   .refine((value) => value.password === value.confirmPassword, {
     path: ['confirmPassword'],
-    message: 'password.mismatch',
+    error: 'password.mismatch',
   });
 
 export const forgotPasswordSchema = z.object({ email });
@@ -38,7 +38,7 @@ export const resetPasswordSchema = z
   })
   .refine((value) => value.password === value.confirmPassword, {
     path: ['confirmPassword'],
-    message: 'password.mismatch',
+    error: 'password.mismatch',
   });
 
 export type LoginInput = z.infer<typeof loginSchema>;

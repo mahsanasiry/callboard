@@ -2,3 +2,9 @@ allowBuilds:
   '@parcel/watcher': true
   '@swc/core': true
   esbuild: true
+
+# eslint-config-next brings its own copy of typescript-eslint. ESLint refuses to start when two
+# copies with different versions are registered, so the whole tree is pinned to one version here.
+# Raise this number when you raise typescript-eslint in package.json.
+overrides:
+  typescript-eslint: 8.75.0

@@ -14,7 +14,7 @@ export const inviteSchema = z
     role: z.enum(ROLES),
     departmentId,
   })
-  .refine(departmentMatchesRole, { path: ['departmentId'], message: 'department.required' });
+  .refine(departmentMatchesRole, { path: ['departmentId'], error: 'department.required' });
 
 export const changeRoleSchema = z
   .object({
@@ -22,7 +22,7 @@ export const changeRoleSchema = z
     role: z.enum(ROLES),
     departmentId,
   })
-  .refine(departmentMatchesRole, { path: ['departmentId'], message: 'department.required' });
+  .refine(departmentMatchesRole, { path: ['departmentId'], error: 'department.required' });
 
 export const membershipIdSchema = z.object({ membershipId: z.uuid() });
 export const invitationIdSchema = z.object({ invitationId: z.uuid() });

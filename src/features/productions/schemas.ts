@@ -16,7 +16,7 @@ function endsAfterStart(value: { startsOn: string; endsOn: string }): boolean {
   return value.startsOn === '' || value.endsOn === '' || value.endsOn >= value.startsOn;
 }
 
-const endsAfterStartRule = { path: ['endsOn'], message: 'dates.endBeforeStart' };
+const endsAfterStartRule = { path: ['endsOn'], error: 'dates.endBeforeStart' };
 
 export const datesSchema = z.object(dateFields).refine(endsAfterStart, endsAfterStartRule);
 
