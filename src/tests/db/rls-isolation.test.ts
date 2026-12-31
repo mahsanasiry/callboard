@@ -15,6 +15,8 @@ const TABLES = [
   'productions',
   'crew_members',
   'production_crew',
+  'production_locations',
+  'production_equipment',
   'locations',
   'equipment_items',
   'shoot_days',
