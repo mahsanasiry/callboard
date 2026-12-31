@@ -35,7 +35,15 @@ describe('decideAccess', () => {
   });
 
   it('protects every signed-in area', () => {
-    for (const path of ['/members', '/settings', '/invite', '/equipment', '/crew']) {
+    for (const path of [
+      '/members',
+      '/settings',
+      '/invite',
+      '/equipment',
+      '/crew',
+      '/locations',
+      '/productions',
+    ]) {
       expect(decideAccess(path, false).kind).toBe('redirect');
     }
   });

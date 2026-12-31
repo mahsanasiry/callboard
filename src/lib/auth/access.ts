@@ -5,6 +5,8 @@ export const PROTECTED_PREFIXES = [
   '/dashboard',
   '/equipment',
   '/crew',
+  '/locations',
+  '/productions',
   '/members',
   '/settings',
   '/invite',

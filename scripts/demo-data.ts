@@ -159,3 +159,61 @@ export const DEMO_CREW: readonly DemoCrew[] = [
   { name: 'Linh Tran', title: 'Production Assistant', department: null, locale: 'vi' },
   { name: 'Sara Hosseini', title: 'Unit Publicist', department: null, locale: 'fa' },
 ];
+
+export interface DemoLocation {
+  readonly name: string;
+  readonly address: string;
+  readonly parking: string;
+  readonly access: string;
+}
+
+export const DEMO_LOCATIONS: readonly DemoLocation[] = [
+  {
+    name: 'Old Dock',
+    address: '12 Quay Road, Harbour Town',
+    parking: 'Lot behind the net store, room for six vans.',
+    access: 'Gate code is on the call sheet. Check in with the dock master.',
+  },
+  {
+    name: 'Salt Pan',
+    address: 'Route 9 Salt Works, Marsh Flats',
+    parking: 'Gravel field at the end of the access road.',
+    access: 'Four-wheel drive recommended after rain.',
+  },
+  {
+    name: 'Harbour Master Office',
+    address: '1 Customs Square, Harbour Town',
+    parking: 'Street parking only; permits arranged by production.',
+    access: 'Enter through the side door on Anchor Lane.',
+  },
+  {
+    name: 'Quarry Road',
+    address: 'Quarry Road, Stonebridge',
+    parking: 'Open verge, two vans at a time.',
+    access: 'Road closed to traffic between 6 and 18.',
+  },
+  {
+    name: 'Net Loft',
+    address: '8 Rope Walk, Harbour Town',
+    parking: 'Shared yard behind the building.',
+    access: 'Stairs only; equipment goes up by hoist.',
+  },
+  {
+    name: 'Lighthouse Green',
+    address: 'Beacon Point, Cape Meridian',
+    parking: 'Visitor car park, 300 metres from the set.',
+    access: 'Golf carts for equipment between the car park and the green.',
+  },
+  {
+    name: 'Market Hall',
+    address: '3 Cobble Street, Old Town',
+    parking: 'Underground car park, height limit 2.1 metres.',
+    access: 'Loading bay on the east side, open from 5.',
+  },
+  {
+    name: 'Studio Four',
+    address: '40 Foundry Way, Eastside',
+    parking: 'Own car park, free after 18.',
+    access: 'Reception issues passes; allow ten minutes.',
+  },
+];

@@ -4,6 +4,7 @@ import { demoEmail } from '../src/features/auth/demo';
 import {
   DEMO_CREW,
   DEMO_EQUIPMENT,
+  DEMO_LOCATIONS,
   DEPARTMENT_NAMES,
   crewEmail,
   crewPhone,
@@ -284,6 +285,31 @@ async function main(): Promise<void> {
     if (error) fail('create crew', error);
   }
 
+  const existingLocations = new Set(
+    z
+      .array(z.object({ name: z.string() }))
+      .parse(
+        await rows(
+          supabase.from('locations').select('name').eq('organization_id', organizationId),
+          'list locations',
+        ),
+      )
+      .map((row) => row.name.toLowerCase()),
+  );
+  const newLocations = DEMO_LOCATIONS.filter(
+    (place) => !existingLocations.has(place.name.toLowerCase()),
+  ).map((place) => ({
+    organization_id: organizationId,
+    name: place.name,
+    address: place.address,
+    parking_info: place.parking,
+    access_info: place.access,
+  }));
+  if (newLocations.length > 0) {
+    const { error } = await supabase.from('locations').insert(newLocations);
+    if (error) fail('create locations', error);
+  }
+
   // Half of the demo crew work on the first production; crew accounts see only those they are on.
   const firstProduction = await firstId(
     supabase
@@ -317,10 +343,55 @@ async function main(): Promise<void> {
       .from('production_crew')
       .upsert(links, { onConflict: 'production_id,crew_member_id' });
     if (error) fail('assign demo crew', error);
+
+    const placeRows = z
+      .array(z.object({ id: z.string() }))
+      .parse(
+        await rows(
+          supabase
+            .from('locations')
+            .select('id')
+            .eq('organization_id', organizationId)
+            .order('name')
+            .limit(3),
+          'list places',
+        ),
+      );
+    const gearRows = z
+      .array(z.object({ id: z.string() }))
+      .parse(
+        await rows(
+          supabase
+            .from('equipment_items')
+            .select('id')
+            .eq('organization_id', organizationId)
+            .order('name')
+            .limit(12),
+          'list gear',
+        ),
+      );
+    const placeLinks = placeRows.map((row) => ({
+      organization_id: organizationId,
+      production_id: firstProduction,
+      location_id: row.id,
+    }));
+    const gearLinks = gearRows.map((row) => ({
+      organization_id: organizationId,
+      production_id: firstProduction,
+      equipment_item_id: row.id,
+    }));
+    const places = await supabase
+      .from('production_locations')
+      .upsert(placeLinks, { onConflict: 'production_id,location_id' });
+    if (places.error) fail('link demo locations', places.error);
+    const gear = await supabase
+      .from('production_equipment')
+      .upsert(gearLinks, { onConflict: 'production_id,equipment_item_id' });
+    if (gear.error) fail('link demo equipment', gear.error);
   }
 
   console.log(
-    `Demo organization "${ORGANIZATION.name}" is ready: ${PEOPLE.length} accounts, ${DEMO_EQUIPMENT.length} equipment items, ${DEMO_CREW.length} crew members.`,
+    `Demo organization "${ORGANIZATION.name}" is ready: ${PEOPLE.length} accounts, ${DEMO_EQUIPMENT.length} equipment items, ${DEMO_CREW.length} crew members, ${DEMO_LOCATIONS.length} locations.`,
   );
   for (const person of PEOPLE) {
     console.log(`  ${person.role.padEnd(16)} ${demoEmail(env.DEMO_EMAIL_TEMPLATE, person.role)}`);

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { DEMO_CREW, DEMO_EQUIPMENT, DEPARTMENT_NAMES, crewEmail, crewPhone } from './demo-data';
+import {
+  DEMO_CREW,
+  DEMO_EQUIPMENT,
+  DEMO_LOCATIONS,
+  DEPARTMENT_NAMES,
+  crewEmail,
+  crewPhone,
+} from './demo-data';
 
 const CATEGORIES = ['camera', 'lenses', 'grip', 'lighting', 'sound', 'art', 'power', 'other'];
 
@@ -61,6 +68,22 @@ describe('demo crew', () => {
   it('only names departments that exist', () => {
     for (const person of DEMO_CREW) {
       if (person.department !== null) expect(DEPARTMENT_NAMES).toContain(person.department);
+    }
+  });
+});
+
+describe('demo locations', () => {
+  it('has several places with unique names', () => {
+    const names = DEMO_LOCATIONS.map((location) => location.name.toLowerCase());
+    expect(DEMO_LOCATIONS.length).toBeGreaterThanOrEqual(6);
+    expect(new Set(names).size).toBe(names.length);
+  });
+
+  it('gives each one an address and practical notes within the database limits', () => {
+    for (const location of DEMO_LOCATIONS) {
+      expect(location.address.length).toBeGreaterThan(5);
+      expect(location.parking.length).toBeLessThanOrEqual(1000);
+      expect(location.access.length).toBeLessThanOrEqual(1000);
     }
   });
 });
